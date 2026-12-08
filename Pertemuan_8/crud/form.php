@@ -5,19 +5,19 @@ $bookController = new Book();
 $book = null;
 $id = isset($_GET['id']) ? $_GET['id'] : '';
 
-// Ambil data lama jika sedang mode EDIT
+// mengambil data lama jika sedang mode EDIT
 if ($id) {
     $book = $bookController->getBookById($id);
 }
 
-// Tangkap perintah SIMPAN (Tambah / Edit)
+// menangkap perintah SIMPAN (Tambah / Edit)
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (!empty($_POST['id'])) {
         $bookController->updateBook($_POST['id'], $_POST);
     } else {
         $bookController->addBook($_POST);
     }
-    // Kembali ke index.php (keluar dari folder crud)
+    // Kembali ke index.php
     header("Location: ../index.php");
     exit;
 }
@@ -43,10 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <body>
     <div class="container">
         <h2><?= $book ? 'Edit Data Buku' : 'Tambah Buku Baru' ?></h2>
-        
-        <!-- Action dikosongkan agar form submit ke halaman ini sendiri -->
+    
         <form method="POST" action="" enctype="multipart/form-data">
-            <!-- Input hidden untuk ID (jika mode edit) -->
             <input type="hidden" name="id" value="<?= $book ? $book['id'] : '' ?>">
 
             <div class="form-group">
@@ -72,7 +70,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <?php if($book && $book['cover']): ?>
                     <br>
                     <small>Cover saat ini:</small><br>
-                    <!-- Path gambar naik 1 folder ke images -->
                     <img src="../images/<?= $book['cover'] ?>" class="preview-img" alt="Cover">
                 <?php endif; ?>
             </div>

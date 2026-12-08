@@ -3,7 +3,6 @@ require_once 'controller/book.php';
 
 $bookController = new Book();
 
-// 1. Tangkap perintah HAPUS jika ada di URL
 if (isset($_GET['hapus'])) {
     $id = $_GET['hapus'];
     $bookController->deleteBook($id);
@@ -11,7 +10,6 @@ if (isset($_GET['hapus'])) {
     exit;
 }
 
-// 2. Ambil semua data buku untuk ditampilkan di tabel
 $books = $bookController->getAllBooks();
 ?>
 
@@ -19,7 +17,7 @@ $books = $bookController->getAllBooks();
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Perpustakaan CRUD</title>
+    <title>Perpustakaan</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 30px; background-color: #f8f9fa; }
         .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
@@ -37,7 +35,6 @@ $books = $bookController->getAllBooks();
     <div class="container">
         <h2>Daftar Buku Perpustakaan</h2>
         
-        <!-- Tombol Tambah mengarah ke form di dalam folder crud -->
         <a href="crud/form.php" class="btn btn-add">+ Tambah Buku</a>
         
         <table>
@@ -71,9 +68,7 @@ $books = $bookController->getAllBooks();
                         <td><?= htmlspecialchars($book['stok']) ?></td>
                         <td><?= htmlspecialchars($book['edisi']) ?></td>
                         <td>
-                            <!-- Link Edit mengarah ke form.php sambil membawa ID -->
                             <a href="crud/form.php?id=<?= $book['id'] ?>" class="btn btn-edit">Edit</a>
-                            <!-- Link Hapus mengarah ke index.php (file ini sendiri) -->
                             <a href="index.php?hapus=<?= $book['id'] ?>" class="btn btn-delete" onclick="return confirm('Yakin ingin menghapus buku ini?')">Hapus</a>
                         </td>
                     </tr>
